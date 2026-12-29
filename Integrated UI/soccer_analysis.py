@@ -8,6 +8,7 @@ from ByteTrack import yolo_tracking
 import cv2
 from dataclasses import dataclass
 from pathlib import Path
+from dotenv import load_dotenv
 from action_detection import output_detection
 from birdEyeView import birdEyeView
 
@@ -17,12 +18,15 @@ from birdEyeView import birdEyeView
 retry_attempts = 5
 delay_seconds = 30
  
-os.environ["GOOGLE_API_KEY"] = "AIzaSyAW_Xc0Ds-EGE6iQfi_eW6p1auWdxwIv1g"
-if not os.getenv("GOOGLE_API_KEY"):
-    st.error("API key not found. Please set the `GOOGLE_API_KEY` environment variable.")
- 
+# Load local configuration next to this script; existing environment variables take precedence.
+load_dotenv(Path(__file__).resolve().parent / ".env")
+api_key = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
+if not api_key:
+    st.error("Gemini API key not found. Set GEMINI_API_KEY in your local .env file or environment.")
+    st.stop()
+
 # Configure Gemini API
-genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
+genai.configure(api_key=api_key)
  
 
 # Function to analyze team data (players)

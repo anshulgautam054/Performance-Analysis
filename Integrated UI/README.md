@@ -1,7 +1,7 @@
 # Player Analysis Model
 This project focuses on analyzing players' performance by leveraging metrics such as goals, fouls, possession, etc., stored in CSV files. The analysis is powered by the Gemini 1.5 Flash model, which processes the data and provides comprehensive insights.
 
-To utilize this model, an API call is made from the local system. Users need to generate their own API key (free of cost) and insert it into the appropriate file to run the application.
+To utilize this model, an API call is made from the local system. Users need to generate their own API key and configure it as an environment variable to run the application.
 
 Setup and Usage Instructions
 ## Step 1: Prerequisites
@@ -11,8 +11,12 @@ Install the required dependencies for each folder, which are listed in the respe
 Move all folders into the Integrated UI directory.
 Locate the file named soccer_analysis.py in the Integrated UI directory.
 ## Step 3: API Key Setup
-Generate your free API key from the service provider (Gemini 1.5 Flash).
-Open the soccer_analysis.py file and replace the placeholder for the API key with your own key.
+1. Generate a Gemini API key at [Google AI Studio](https://aistudio.google.com/apikey).
+2. From the Integrated UI directory, install the additional configuration dependency: `python -m pip install -r requirements.txt`.
+3. Copy `.env.example` to `.env` in the same directory.
+4. Set `GEMINI_API_KEY` in your local `.env` to your own key. Alternatively, set the environment variable directly. A previously configured `GOOGLE_API_KEY` is also supported.
+
+Do not commit the `.env` file or share the key. If a key has ever been exposed, revoke it and create a replacement.
 ## Step 4: Running the Application
 Open the terminal and navigate to the Integrated UI folder.
 Run the following command:

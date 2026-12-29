@@ -1,0 +1,3 @@
+# Additional dependency for local environment configuration.
+# Install the other component dependencies as described in README.md.
+python-dotenv>=1.0,<2
